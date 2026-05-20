@@ -21,8 +21,7 @@
         <a href="{{ route('home') }}"
             class="group flex items-center gap-3 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald/50">
             <x-logo class="h-9 w-auto text-mint transition group-hover:text-emerald sm:h-10" />
-            <span class="font-serif text-xl tracking-tight text-mint sm:text-2xl">Posh Shop <span
-                    class="text-emerald">Group</span></span>
+
         </a>
 
         <nav class="hidden items-center gap-8 lg:flex" aria-label="Primary">

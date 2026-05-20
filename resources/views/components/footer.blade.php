@@ -10,10 +10,6 @@
                     class="inline-flex items-center gap-3 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald/50">
 
                     <x-logo class="h-10 w-auto text-emerald" />
-
-                    <span class="font-serif text-2xl tracking-tight">
-                        PRF <span class="text-mint">Fashion</span>
-                    </span>
                 </a>
 
                 <p class="mt-6 max-w-sm text-sm leading-relaxed text-mint/80">

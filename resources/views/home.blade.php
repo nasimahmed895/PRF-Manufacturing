@@ -3,8 +3,8 @@
     :transparent-nav="true">
     <section class="relative flex min-h-screen items-center overflow-hidden">
         <div class="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=2000&q=80"
-                alt="" class="h-full w-full scale-105 object-cover" loading="eager" decoding="async">
+            <img src="{{ asset('/web-image/home page/hero.png') }}" alt="hero"
+                class="h-full w-full scale-105 object-cover" loading="eager" decoding="async">
             <div class="absolute inset-0 bg-hero-gradient"></div>
             <div class="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-emerald/20 blur-3xl animate-float"
                 aria-hidden="true"></div>
@@ -83,10 +83,37 @@
 
             <div class="mt-14 grid gap-8 lg:grid-cols-2">
                 @foreach ([
-        ['title' => 'Men’s Shirt Production', 'capacity' => '30K+ pcs / month', 'lines' => 'Bulk manufacturing support', 'badges' => ['Quality Control', 'Bulk Orders'], 'img' => 'https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=1200&q=80'],
-        ['title' => 'Polo Shirt Manufacturing', 'capacity' => '20K+ pcs / month', 'lines' => 'Flexible production system', 'badges' => ['Wholesale Supply', 'Custom Orders'], 'img' => 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80'],
-        ['title' => 'Ladies’ Apparel Production', 'capacity' => '15K+ pcs / month', 'lines' => 'Fashion-focused manufacturing', 'badges' => ['Retail Support', 'Quality Fabric'], 'img' => 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&q=80'],
-        ['title' => 'T-Shirt Manufacturing Unit', 'capacity' => '15K+ pcs / month', 'lines' => 'Scalable production process', 'badges' => ['Timely Delivery', 'Production Efficiency'], 'img' => 'https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=1200&q=80'],
+        [
+            'title' => 'Men’s Shirt Production',
+            'capacity' => '30K+ pcs / month',
+            'lines' => 'Bulk manufacturing support',
+            'badges' => ['Quality Control', 'Bulk Orders'],
+            'img' => asset('web-image/home page/1_ Shirt.jpeg'),
+        ],
+
+        [
+            'title' => 'Polo Shirt Manufacturing',
+            'capacity' => '20K+ pcs / month',
+            'lines' => 'Flexible production system',
+            'badges' => ['Wholesale Supply', 'Custom Orders'],
+            'img' => asset('web-image/home page/2_ Polo-01.jpeg'),
+        ],
+
+        [
+            'title' => 'Ladies’ Apparel Production',
+            'capacity' => '15K+ pcs / month',
+            'lines' => 'Fashion-focused manufacturing',
+            'badges' => ['Retail Support', 'Quality Fabric'],
+            'img' => asset('web-image/home page/3_ladis.jpeg'),
+        ],
+
+        [
+            'title' => 'T-Shirt Manufacturing Unit',
+            'capacity' => '15K+ pcs / month',
+            'lines' => 'Scalable production process',
+            'badges' => ['Timely Delivery', 'Production Efficiency'],
+            'img' => asset('web-image/home page/3_t_shart.jpeg'),
+        ],
     ] as $facility)
                     <article
                         class="reveal group relative overflow-hidden rounded-2xl border border-mint/15 bg-primary/40 shadow-glow-sm">
@@ -218,7 +245,7 @@
                     </div>
 
                     <figure class="relative overflow-hidden rounded-[1.75rem] border border-mint/15 shadow-glow">
-                        <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80"
+                        <img src="{{ asset('web-image/home page/h_ About.png') }}"
                             alt="Corporate leadership reviewing manufacturing strategy"
                             class="h-full w-full object-cover" loading="lazy" decoding="async">
                     </figure>

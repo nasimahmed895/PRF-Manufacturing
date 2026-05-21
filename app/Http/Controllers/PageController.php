@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
+use App\Models\Product;
 use Illuminate\View\View;
 
 class PageController extends Controller
@@ -18,9 +20,10 @@ class PageController extends Controller
 
     public function products(): View
     {
-        return view('products', [
-            'products' => $this->productCatalog(),
-        ]);
+        $categories = Category::orderBy('name')->get();
+        $products   = Product::with('category')->latest()->get();
+
+        return view('products', compact('categories', 'products'));
     }
 
     public function sustainability(): View

@@ -1,6 +1,10 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminAuthController;
+use App\Http\Controllers\Admin\AdminContactController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\ProductController;
 use App\Models\ContactMessage;
 use App\Models\NewsletterSubscriber;
 use Illuminate\Http\Request;
@@ -15,14 +19,18 @@ Route::get('/insights', [PageController::class, 'insights'])->name('insights');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 
 Route::post('/contact', function (Request $request) {
+
     $validated = $request->validate([
-        'name' => 'required|string|max:120',
+        'name'    => 'required|string|max:120',
         'company' => 'nullable|string|max:160',
-        'email' => 'nullable|email|max:255',
-        'phone' => 'required|max:255',
-        'topic' => 'nullable|string|max:120',
+        'email'   => 'nullable|email|max:255',
+        'phone'   => ['required', 'string', 'regex:/^\+\d{1,4}\d{10,11}$/'],
+        'topic'   => 'nullable|string|max:120',
         'message' => 'required|string|max:5000',
+    ], [
+        'phone.regex' => 'Phone number must be 10 or 11 digits (country code is added automatically).',
     ]);
+
     ContactMessage::create($validated);
 
     return redirect()->route('contact.success');
@@ -45,3 +53,24 @@ Route::post('/subscribe', function (Request $request) {
 
     return back()->with('status', 'Thank you for subscribing!');
 })->name('newsletter.subscribe');
+
+
+// ---------------- admin route ----------
+Route::prefix('admin')->name('admin.')->group(function () {
+
+    // admin create 
+    // -----/admin/create?name=John&email=john@mail.com&password=123456-------
+    Route::get('/create', [AdminAuthController::class, 'create']);
+    // Auth (guest only)
+    Route::get('login', [AdminAuthController::class, 'showLogin'])->name('login');
+    Route::post('login', [AdminAuthController::class, 'login']);
+    Route::post('logout', [AdminAuthController::class, 'logout'])->name('logout');
+
+    // Protected
+    Route::middleware('admin')->group(function () {
+        Route::resource('categories', CategoryController::class);
+        Route::resource('products', ProductController::class);
+        Route::get('contacts', [AdminContactController::class, 'index'])->name('contacts.index');
+        Route::delete('contacts/{contact}', [AdminContactController::class, 'destroy'])->name('contacts.destroy');
+    });
+});

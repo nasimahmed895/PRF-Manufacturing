@@ -1,3 +1,3 @@
-@props(['class' => 'h-10 w-auto'])
+@props(['class' => 'h-auto w-auto'])
 
-<img src="{{ asset('/logo.jpeg') }}" alt="Logo" {{ $attributes->merge(['class' => $class]) }}>
+<img src="{{ asset('/logo.jpg') }}" alt="Logo" {{ $attributes->merge(['class' => $class]) }}>

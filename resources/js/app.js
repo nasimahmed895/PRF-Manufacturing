@@ -188,19 +188,24 @@ function initProductFilters() {
     });
 }
 
+const DEFAULT_QV_DESC =
+    'PRF Fashion provides quality garment manufacturing and wholesale supply services tailored to fashion brands, retailers, and bulk apparel buyers. Contact us for production details, custom manufacturing support, and wholesale inquiries.';
+
 function initQuickView() {
     const dialog = document.querySelector('[data-quick-dialog]');
     if (!dialog || !(dialog instanceof HTMLDialogElement)) return;
 
     const title = dialog.querySelector('[data-qv-title]');
-    const cat = dialog.querySelector('[data-qv-cat]');
+    const cat   = dialog.querySelector('[data-qv-cat]');
+    const desc  = dialog.querySelector('[data-qv-desc]');
 
     document.querySelectorAll('[data-quick-view]').forEach((btn) => {
         btn.addEventListener('click', () => {
             const raw = btn.getAttribute('data-quick-view') || '';
-            const [name, category] = raw.split('|');
+            const [name, category, description] = raw.split('|');
             if (title) title.textContent = name || 'Program';
-            if (cat) cat.textContent = category || 'Category';
+            if (cat)   cat.textContent   = category || 'Category';
+            if (desc)  desc.textContent  = description?.trim() || DEFAULT_QV_DESC;
             dialog.showModal();
         });
     });

@@ -9,7 +9,7 @@
                 <a href="{{ route('home') }}"
                     class="inline-flex items-center gap-3 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald/50">
 
-                    <x-logo class="h-10 w-auto text-emerald" />
+                    <x-logo class="h-20 w-auto text-emerald" />
                 </a>
 
                 <p class="mt-6 max-w-sm text-sm leading-relaxed text-mint/80">

@@ -8,7 +8,7 @@
             </p>
 
             <h1 class="reveal mt-4 max-w-3xl font-serif text-4xl text-mint sm:text-5xl">
-                Let’s discuss your garment manufacturing and wholesale requirements
+                Let's discuss your garment manufacturing and wholesale requirements
             </h1>
 
             <p class="reveal mt-6 max-w-2xl text-lg text-mint/80">
@@ -67,82 +67,221 @@
                             class="rounded-full border border-mint/30 px-4 py-2 text-xs font-semibold text-mint transition hover:border-emerald">
                             Facebook
                         </a>
-
-                        {{--  <a href="https://prffashion.com" target="_blank"
-                            class="rounded-full border border-mint/30 px-4 py-2 text-xs font-semibold text-mint transition hover:border-emerald">
-                            Website
-                        </a>  --}}
                     </div>
                 </div>
             </div>
 
             <div class="reveal lg:col-span-7 space-y-8">
 
+                {{-- Global error banner --}}
+                @if ($errors->any())
+                    <div class="rounded-xl border border-red-500/40 bg-red-900/30 px-5 py-4 text-sm text-red-300">
+                        <p class="mb-2 font-semibold">Please fix the following errors:</p>
+                        <ul class="list-inside list-disc space-y-1">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
                 <form
                     class="space-y-5 rounded-2xl border border-mint/20 bg-primary/50 p-8 shadow-glow-sm backdrop-blur-md"
-                    action="{{ route('contact.submit') }}" method="post">
+                    action="{{ route('contact.submit') }}" method="post" id="contactForm">
                     @csrf
 
                     <div class="grid gap-5 sm:grid-cols-2">
 
+                        {{-- Name --}}
                         <div>
                             <label class="text-xs uppercase tracking-widest text-emerald" for="name">
-                                Full name
+                                Full name <span class="text-red-400">*</span>
                             </label>
 
-                            <input class="input-premium mt-2" id="name" name="name" type="text"
-                                autocomplete="name" required>
+                            <input class="input-premium mt-2 @error('name') border-red-500/60 @enderror" id="name"
+                                name="name" type="text" autocomplete="name" required value="{{ old('name') }}">
+
+                            @error('name')
+                                <p class="mt-1.5 text-xs text-red-400">{{ $message }}</p>
+                            @enderror
                         </div>
 
+                        {{-- Company --}}
                         <div>
                             <label class="text-xs uppercase tracking-widest text-emerald" for="company">
                                 Company Name
                             </label>
 
-                            <input class="input-premium mt-2" id="company" name="company" type="text"
-                                autocomplete="organization">
+                            <input class="input-premium mt-2 @error('company') border-red-500/60 @enderror"
+                                id="company" name="company" type="text" autocomplete="organization"
+                                value="{{ old('company') }}">
+
+                            @error('company')
+                                <p class="mt-1.5 text-xs text-red-400">{{ $message }}</p>
+                            @enderror
                         </div>
                     </div>
 
-                    <div class="grid gap-5 sm:grid-cols-2">
+                    <div class="grid gap-5 sm:grid-cols-1">
 
+                        {{-- Email --}}
                         <div>
                             <label class="text-xs uppercase tracking-widest text-emerald" for="email">
                                 Email Address
                             </label>
 
-                            <input class="input-premium mt-2" id="email" name="email" type="email"
-                                autocomplete="email">
+                            <input class="input-premium mt-2 @error('email') border-red-500/60 @enderror" id="email"
+                                name="email" type="email" autocomplete="email" value="{{ old('email') }}">
+
+                            @error('email')
+                                <p class="mt-1.5 text-xs text-red-400">{{ $message }}</p>
+                            @enderror
                         </div>
 
+
+                    </div>
+
+                    <div class="grid gap-5 sm:grid-cols-1">
+                        {{-- Phone with country code --}}
                         <div>
-                            <label class="text-xs uppercase tracking-widest text-emerald" for="phone">
-                                Phone Number
+                            <label class="text-xs uppercase tracking-widest text-emerald" for="phone_number">
+                                Phone Number <span class="text-red-400">*</span>
                             </label>
 
-                            <input class="input-premium mt-2" id="phone" name="phone" type="text" required>
+                            {{-- Hidden combined field sent to server --}}
+                            <input type="hidden" name="phone" id="phone" value="{{ old('phone') }}">
+
+                            <div class="mt-2 flex gap-2 @error('phone') ring-1 ring-red-500/60 rounded-lg @enderror">
+
+                                <select id="phone_code" class="input-premium w-36 shrink-0 pr-2 text-sm"
+                                    aria-label="Country code">
+                                    <option value="+880"
+                                        {{ str_starts_with(old('phone', ''), '+880') ? 'selected' : '' }}>🇧🇩 +880
+                                    </option>
+                                    <option value="+1"
+                                        {{ str_starts_with(old('phone', ''), '+1') ? 'selected' : '' }}>🇺🇸 +1
+                                    </option>
+                                    <option value="+44"
+                                        {{ str_starts_with(old('phone', ''), '+44') ? 'selected' : '' }}>🇬🇧 +44
+                                    </option>
+                                    <option value="+91"
+                                        {{ str_starts_with(old('phone', ''), '+91') ? 'selected' : '' }}>🇮🇳 +91
+                                    </option>
+                                    <option value="+971"
+                                        {{ str_starts_with(old('phone', ''), '+971') ? 'selected' : '' }}>🇦🇪 +971
+                                    </option>
+                                    <option value="+966"
+                                        {{ str_starts_with(old('phone', ''), '+966') ? 'selected' : '' }}>🇸🇦 +966
+                                    </option>
+                                    <option value="+65"
+                                        {{ str_starts_with(old('phone', ''), '+65') ? 'selected' : '' }}>🇸🇬 +65
+                                    </option>
+                                    <option value="+60"
+                                        {{ str_starts_with(old('phone', ''), '+60') ? 'selected' : '' }}>🇲🇾 +60
+                                    </option>
+                                    <option value="+86"
+                                        {{ str_starts_with(old('phone', ''), '+86') ? 'selected' : '' }}>🇨🇳 +86
+                                    </option>
+                                    <option value="+81"
+                                        {{ str_starts_with(old('phone', ''), '+81') ? 'selected' : '' }}>🇯🇵 +81
+                                    </option>
+                                    <option value="+82"
+                                        {{ str_starts_with(old('phone', ''), '+82') ? 'selected' : '' }}>🇰🇷 +82
+                                    </option>
+                                    <option value="+49"
+                                        {{ str_starts_with(old('phone', ''), '+49') ? 'selected' : '' }}>🇩🇪 +49
+                                    </option>
+                                    <option value="+33"
+                                        {{ str_starts_with(old('phone', ''), '+33') ? 'selected' : '' }}>🇫🇷 +33
+                                    </option>
+                                    <option value="+39"
+                                        {{ str_starts_with(old('phone', ''), '+39') ? 'selected' : '' }}>🇮🇹 +39
+                                    </option>
+                                    <option value="+34"
+                                        {{ str_starts_with(old('phone', ''), '+34') ? 'selected' : '' }}>🇪🇸 +34
+                                    </option>
+                                    <option value="+31"
+                                        {{ str_starts_with(old('phone', ''), '+31') ? 'selected' : '' }}>🇳🇱 +31
+                                    </option>
+                                    <option value="+61"
+                                        {{ str_starts_with(old('phone', ''), '+61') ? 'selected' : '' }}>🇦🇺 +61
+                                    </option>
+                                    <option value="+64"
+                                        {{ str_starts_with(old('phone', ''), '+64') ? 'selected' : '' }}>🇳🇿 +64
+                                    </option>
+                                    <option value="+55"
+                                        {{ str_starts_with(old('phone', ''), '+55') ? 'selected' : '' }}>🇧🇷 +55
+                                    </option>
+                                    <option value="+7"
+                                        {{ str_starts_with(old('phone', ''), '+7') ? 'selected' : '' }}>🇷🇺 +7
+                                    </option>
+                                    <option value="+90"
+                                        {{ str_starts_with(old('phone', ''), '+90') ? 'selected' : '' }}>🇹🇷 +90
+                                    </option>
+                                    <option value="+92"
+                                        {{ str_starts_with(old('phone', ''), '+92') ? 'selected' : '' }}>🇵🇰 +92
+                                    </option>
+                                    <option value="+94"
+                                        {{ str_starts_with(old('phone', ''), '+94') ? 'selected' : '' }}>🇱🇰 +94
+                                    </option>
+                                    <option value="+977"
+                                        {{ str_starts_with(old('phone', ''), '+977') ? 'selected' : '' }}>🇳🇵 +977
+                                    </option>
+                                    <option value="+20"
+                                        {{ str_starts_with(old('phone', ''), '+20') ? 'selected' : '' }}>🇪🇬 +20
+                                    </option>
+                                    <option value="+27"
+                                        {{ str_starts_with(old('phone', ''), '+27') ? 'selected' : '' }}>🇿🇦 +27
+                                    </option>
+                                </select>
+
+                                <input class="input-premium min-w-0 flex-1" id="phone_number" type="tel"
+                                    placeholder="1712345678" autocomplete="tel-national" inputmode="numeric"
+                                    minlength="10" maxlength="11" pattern="[0-9]{10,11}"
+                                    title="Enter 10 or 11 digits"
+                                    value="{{ old('phone') ? preg_replace('/^\+\d+/', '', old('phone')) : '' }}">
+                            </div>
+
+                            @error('phone')
+                                <p class="mt-1.5 text-xs text-red-400">{{ $message }}</p>
+                            @enderror
                         </div>
                     </div>
 
+                    {{-- Topic --}}
                     <div>
                         <label class="text-xs uppercase tracking-widest text-emerald" for="topic">
                             Inquiry Type
                         </label>
 
                         <select class="input-premium mt-2" id="topic" name="topic">
-                            <option>Garment Manufacturing</option>
-                            <option>Wholesale Supply</option>
-                            <option>Bulk Production Order</option>
-                            <option>Business Partnership</option>
+                            <option value="Garment Manufacturing"
+                                {{ old('topic') === 'Garment Manufacturing' ? 'selected' : '' }}>Garment
+                                Manufacturing</option>
+                            <option value="Wholesale Supply"
+                                {{ old('topic') === 'Wholesale Supply' ? 'selected' : '' }}>Wholesale Supply
+                            </option>
+                            <option value="Bulk Production Order"
+                                {{ old('topic') === 'Bulk Production Order' ? 'selected' : '' }}>Bulk Production
+                                Order</option>
+                            <option value="Business Partnership"
+                                {{ old('topic') === 'Business Partnership' ? 'selected' : '' }}>Business Partnership
+                            </option>
                         </select>
                     </div>
 
+                    {{-- Message --}}
                     <div>
                         <label class="text-xs uppercase tracking-widest text-emerald" for="message">
-                            Message
+                            Message <span class="text-red-400">*</span>
                         </label>
 
-                        <textarea class="input-premium mt-2 min-h-[9rem]" id="message" name="message" required></textarea>
+                        <textarea class="input-premium mt-2 min-h-[9rem] @error('message') border-red-500/60 @enderror" id="message"
+                            name="message" required>{{ old('message') }}</textarea>
+
+                        @error('message')
+                            <p class="mt-1.5 text-xs text-red-400">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <button type="submit"
@@ -156,13 +295,56 @@
                         </p>
                     @endif
                 </form>
-
-                {{--  <div class="overflow-hidden rounded-2xl border border-mint/20 shadow-glow-sm">
-                    <iframe title="Corporate campus map"
-                        class="h-72 w-full invert-[0.15] hue-rotate-15 contrast-[1.05] saturate-0" loading="lazy"
-                        src="https://www.openstreetmap.org/export/embed.html?bbox=90.375%2C23.78%2C90.485%2C23.84&amp;layer=mapnik"></iframe>
-                </div>  --}}
             </div>
         </div>
     </section>
+
+    <script>
+        (function() {
+            const form = document.getElementById('contactForm');
+            const codeSelect = document.getElementById('phone_code');
+            const numberInput = document.getElementById('phone_number');
+            const hidden = document.getElementById('phone');
+
+            function combine() {
+                const code = codeSelect.value;
+                const num = numberInput.value.trim().replace(/^0+/, ''); // strip leading zeros after code
+                hidden.value = num ? code + num : '';
+            }
+
+            codeSelect.addEventListener('change', combine);
+            numberInput.addEventListener('input', combine);
+
+            // Run once on load to handle old() restore
+            combine();
+
+            numberInput.addEventListener('input', function () {
+                const digits = this.value.replace(/\D/g, '');
+                if (digits.length < 10) {
+                    this.setCustomValidity('Phone number must be at least 10 digits.');
+                } else if (digits.length > 11) {
+                    this.setCustomValidity('Phone number must not exceed 11 digits.');
+                } else {
+                    this.setCustomValidity('');
+                }
+            });
+
+            form.addEventListener('submit', function(e) {
+                combine();
+                const digits = numberInput.value.replace(/\D/g, '');
+                if (digits.length < 10 || digits.length > 11) {
+                    e.preventDefault();
+                    numberInput.focus();
+                    numberInput.setCustomValidity(
+                        digits.length === 0
+                            ? 'Phone number is required.'
+                            : 'Phone number must be 10 or 11 digits.'
+                    );
+                    numberInput.reportValidity();
+                } else {
+                    numberInput.setCustomValidity('');
+                }
+            });
+        })();
+    </script>
 </x-layouts.app>

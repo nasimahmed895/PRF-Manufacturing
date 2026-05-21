@@ -7,9 +7,9 @@
         ['label' => 'Products', 'route' => 'products'],
         ['label' => 'Sustainability', 'route' => 'sustainability'],
         ['label' => 'Achievements', 'route' => 'achievements'],
-        ['label' => 'Insights', 'route' => 'insights'],
         ['label' => 'Contact', 'route' => 'contact'],
     ];
+
 @endphp
 
 <header data-site-header data-transparent="{{ $transparent ? 'true' : 'false' }}" @class([
@@ -20,7 +20,7 @@
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
         <a href="{{ route('home') }}"
             class="group flex items-center gap-3 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald/50">
-            <x-logo class="h-9 w-auto text-mint transition group-hover:text-emerald sm:h-10" />
+            <x-logo class="h-12 sm:h-30 w-auto text-mint transition group-hover:text-emerald sm:h-10" />
 
         </a>
 
@@ -90,16 +90,6 @@
                 <a href="{{ route($link['route']) }}"
                     class="rounded-lg px-3 py-3 text-lg font-medium text-mint transition hover:bg-forest/50 hover:text-mint">{{ $link['label'] }}</a>
             @endforeach
-            <div class="mt-4 border-t border-forest/60 pt-4">
-                <p class="px-3 text-xs uppercase tracking-widest text-mint/50">Language</p>
-                <div class="mt-2 flex flex-wrap gap-2 px-3">
-                    <span class="rounded-full bg-emerald px-3 py-1 text-xs font-semibold text-primary">EN</span>
-                    <a href="#"
-                        class="rounded-full border border-mint/30 px-3 py-1 text-xs text-mint/80 hover:border-emerald">中文</a>
-                    <a href="#"
-                        class="rounded-full border border-mint/30 px-3 py-1 text-xs text-mint/80 hover:border-emerald">ES</a>
-                </div>
-            </div>
         </nav>
     </div>
 </header>

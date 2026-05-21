@@ -2,8 +2,8 @@
     metaDescription="Explore PRF Fashion manufacturing facilities, production capability, skilled workforce, and modern garment manufacturing infrastructure in Bangladesh.">
     <section class="relative overflow-hidden border-b border-forest/60 bg-forest">
         <div class="absolute inset-0 opacity-40">
-            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=2000&q=80"
-                alt="" class="h-full w-full object-cover" loading="eager" decoding="async">
+            <img src="{{ asset('web-image/Facilities page/Facilities_h.png') }}" alt=""
+                class="h-full w-full object-cover" loading="eager" decoding="async">
         </div>
 
         <div class="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/40"></div>
@@ -144,7 +144,7 @@
             <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
 
                 <figure class="reveal overflow-hidden rounded-2xl border border-mint/15 shadow-glow">
-                    <img src="https://images.unsplash.com/photo-1565514020126-6059ebc1d93d?auto=format&fit=crop&w=1400&q=80"
+                    <img src="{{ asset('web-image/Facilities page/f_Production infrastructure.png') }}"
                         alt="Industrial textile manufacturing floor" class="min-h-[20rem] h-full w-full object-cover"
                         loading="lazy" decoding="async">
                 </figure>

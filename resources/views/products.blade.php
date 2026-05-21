@@ -2,7 +2,7 @@
     metaDescription="Explore PRF Fashion apparel products including men's shirts, polo shirts, ladies' shirts, T-shirts, and wholesale garment manufacturing solutions.">
     <section class="relative overflow-hidden border-b py-10 sm:py-20 border-forest/60 bg-forest">
         <div class="absolute inset-0 opacity-40">
-            <img src="{{ asset('web-image/product.png') }}" alt="" class="h-full w-full object-cover" loading="eager"
+            <img src="{{ asset('web-image/product.webp') }}" alt="" class="h-full w-full object-cover" loading="eager"
                 decoding="async">
         </div>
 

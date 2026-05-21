@@ -3,7 +3,7 @@
     :transparent-nav="true">
     <section class="relative flex min-h-screen items-center overflow-hidden">
         <div class="absolute inset-0">
-            <img src="{{ asset('/web-image/home page/hero.png') }}" alt="hero"
+            <img src="{{ asset('/web-image/home page/hero.webp') }}" alt="hero"
                 class="h-full w-full scale-105 object-cover" loading="eager" decoding="async">
             <div class="absolute inset-0 bg-hero-gradient"></div>
             <div class="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-emerald/20 blur-3xl animate-float"
@@ -88,7 +88,7 @@
             'capacity' => '30K+ pcs / month',
             'lines' => 'Bulk manufacturing support',
             'badges' => ['Quality Control', 'Bulk Orders'],
-            'img' => asset('web-image/home page/1_ Shirt.jpeg'),
+            'img' => asset('web-image/home page/1_ Shirt.webp'),
         ],
 
         [
@@ -96,7 +96,7 @@
             'capacity' => '20K+ pcs / month',
             'lines' => 'Flexible production system',
             'badges' => ['Wholesale Supply', 'Custom Orders'],
-            'img' => asset('web-image/home page/2_ Polo-01.jpeg'),
+            'img' => asset('web-image/home page/2_ Polo-01.webp'),
         ],
 
         [
@@ -104,7 +104,7 @@
             'capacity' => '15K+ pcs / month',
             'lines' => 'Fashion-focused manufacturing',
             'badges' => ['Retail Support', 'Quality Fabric'],
-            'img' => asset('web-image/home page/3_ladis.jpeg'),
+            'img' => asset('web-image/home page/3_ladis.webp'),
         ],
 
         [
@@ -112,7 +112,7 @@
             'capacity' => '15K+ pcs / month',
             'lines' => 'Scalable production process',
             'badges' => ['Timely Delivery', 'Production Efficiency'],
-            'img' => asset('web-image/home page/3_t_shart.jpeg'),
+            'img' => asset('web-image/home page/3_t_shart.webp'),
         ],
     ] as $facility)
                     <article
@@ -245,7 +245,7 @@
                     </div>
 
                     <figure class="relative overflow-hidden rounded-[1.75rem] border border-mint/15 shadow-glow">
-                        <img src="{{ asset('web-image/home page/h_ About.png') }}"
+                        <img src="{{ asset('web-image/home page/h_ About.webp') }}"
                             alt="Corporate leadership reviewing manufacturing strategy"
                             class="h-full w-full object-cover" loading="lazy" decoding="async">
                     </figure>

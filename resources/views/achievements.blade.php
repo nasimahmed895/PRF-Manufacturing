@@ -2,7 +2,7 @@
     metaDescription="Explore PRF Fashion achievements, manufacturing growth, production milestones, client partnerships, and business development in Bangladesh’s apparel industry.">
     <section class="border-b border-forest/60 bg-forest">
         <div class="absolute inset-0 opacity-40">
-            <img src="{{ asset('web-image/Achievements/Achievements_h.png') }}" alt="" class="h-[66%] w-full object-cover"
+            <img src="{{ asset('web-image/Achievements/Achievements_h.webp') }}" alt="" class="h-[66%] w-full object-cover"
                 loading="eager" decoding="async">
         </div>
         <div class="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/40"></div>
@@ -132,7 +132,7 @@
                 <div class="reveal lg:col-span-7">
                     <div
                         class="relative overflow-hidden rounded-2xl border border-mint/15 bg-primary/40 p-3 shadow-glow-sm">
-                        <img src="{{ asset('web-image/Achievements/trade-license.jpeg') }}"
+                        <img src="{{ asset('web-image/Achievements/trade-license.webp') }}"
                             alt="PRF Fashion Official Business Trade License"
                             class="w-full rounded-xl h-4/5 object-contain transition-transform duration-500 hover:scale-[1.02]"
                             loading="lazy" decoding="async">

@@ -10,6 +10,15 @@ use App\Models\NewsletterSubscriber;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/clear-all', function () {
+    \Artisan::call('config:clear');
+    \Artisan::call('cache:clear');
+    \Artisan::call('view:clear');
+    \Artisan::call('route:clear');
+    return "All cache cleared and path updated!";
+});
+
+
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/facilities', [PageController::class, 'facilities'])->name('facilities');
 Route::get('/products', [PageController::class, 'products'])->name('products');

@@ -1,3 +1,12 @@
+@import '@fontsource/alexandria/400.css';
+@import '@fontsource/alexandria/500.css';
+@import '@fontsource/alexandria/600.css';
+@import '@fontsource/alexandria/700.css';
+@import '@fontsource/asap/400.css';
+@import '@fontsource/asap/500.css';
+@import '@fontsource/asap/600.css';
+@import '@fontsource/asap/700.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

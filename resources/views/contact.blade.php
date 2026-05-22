@@ -86,7 +86,7 @@
                 @endif
 
                 <form
-                    class="space-y-5 rounded-2xl border border-mint/20 bg-primary/50 p-8 shadow-glow-sm backdrop-blur-md"
+                    class="space-y-5 rounded-2xl border border-mint/20 bg-primary/50 p-2 sm:p-8 shadow-glow-sm backdrop-blur-md"
                     action="{{ route('contact.submit') }}" method="post" id="contactForm">
                     @csrf
 
@@ -149,97 +149,99 @@
                             </label>
 
                             {{-- Hidden combined field sent to server --}}
-                            <input type="hidden" name="phone" id="phone" value="{{ old('phone') }}">
+                            <input type="hidden" name="phone" id="phone" value="{{ old('phone', '+880') }}"">
 
                             <div class="mt-2 flex gap-2 @error('phone') ring-1 ring-red-500/60 rounded-lg @enderror">
 
-                                <select id="phone_code" class="input-premium w-36 shrink-0 pr-2 text-sm"
-                                    aria-label="Country code">
-                                    <option value="+880"
-                                        {{ str_starts_with(old('phone', ''), '+880') ? 'selected' : '' }}>🇧🇩 +880
-                                    </option>
-                                    <option value="+1"
-                                        {{ str_starts_with(old('phone', ''), '+1') ? 'selected' : '' }}>🇺🇸 +1
-                                    </option>
-                                    <option value="+44"
-                                        {{ str_starts_with(old('phone', ''), '+44') ? 'selected' : '' }}>🇬🇧 +44
-                                    </option>
-                                    <option value="+91"
-                                        {{ str_starts_with(old('phone', ''), '+91') ? 'selected' : '' }}>🇮🇳 +91
-                                    </option>
-                                    <option value="+971"
-                                        {{ str_starts_with(old('phone', ''), '+971') ? 'selected' : '' }}>🇦🇪 +971
-                                    </option>
-                                    <option value="+966"
-                                        {{ str_starts_with(old('phone', ''), '+966') ? 'selected' : '' }}>🇸🇦 +966
-                                    </option>
-                                    <option value="+65"
-                                        {{ str_starts_with(old('phone', ''), '+65') ? 'selected' : '' }}>🇸🇬 +65
-                                    </option>
-                                    <option value="+60"
-                                        {{ str_starts_with(old('phone', ''), '+60') ? 'selected' : '' }}>🇲🇾 +60
-                                    </option>
-                                    <option value="+86"
-                                        {{ str_starts_with(old('phone', ''), '+86') ? 'selected' : '' }}>🇨🇳 +86
-                                    </option>
-                                    <option value="+81"
-                                        {{ str_starts_with(old('phone', ''), '+81') ? 'selected' : '' }}>🇯🇵 +81
-                                    </option>
-                                    <option value="+82"
-                                        {{ str_starts_with(old('phone', ''), '+82') ? 'selected' : '' }}>🇰🇷 +82
-                                    </option>
-                                    <option value="+49"
-                                        {{ str_starts_with(old('phone', ''), '+49') ? 'selected' : '' }}>🇩🇪 +49
-                                    </option>
-                                    <option value="+33"
-                                        {{ str_starts_with(old('phone', ''), '+33') ? 'selected' : '' }}>🇫🇷 +33
-                                    </option>
-                                    <option value="+39"
-                                        {{ str_starts_with(old('phone', ''), '+39') ? 'selected' : '' }}>🇮🇹 +39
-                                    </option>
-                                    <option value="+34"
-                                        {{ str_starts_with(old('phone', ''), '+34') ? 'selected' : '' }}>🇪🇸 +34
-                                    </option>
-                                    <option value="+31"
-                                        {{ str_starts_with(old('phone', ''), '+31') ? 'selected' : '' }}>🇳🇱 +31
-                                    </option>
-                                    <option value="+61"
-                                        {{ str_starts_with(old('phone', ''), '+61') ? 'selected' : '' }}>🇦🇺 +61
-                                    </option>
-                                    <option value="+64"
-                                        {{ str_starts_with(old('phone', ''), '+64') ? 'selected' : '' }}>🇳🇿 +64
-                                    </option>
-                                    <option value="+55"
-                                        {{ str_starts_with(old('phone', ''), '+55') ? 'selected' : '' }}>🇧🇷 +55
-                                    </option>
-                                    <option value="+7"
-                                        {{ str_starts_with(old('phone', ''), '+7') ? 'selected' : '' }}>🇷🇺 +7
-                                    </option>
-                                    <option value="+90"
-                                        {{ str_starts_with(old('phone', ''), '+90') ? 'selected' : '' }}>🇹🇷 +90
-                                    </option>
-                                    <option value="+92"
-                                        {{ str_starts_with(old('phone', ''), '+92') ? 'selected' : '' }}>🇵🇰 +92
-                                    </option>
-                                    <option value="+94"
-                                        {{ str_starts_with(old('phone', ''), '+94') ? 'selected' : '' }}>🇱🇰 +94
-                                    </option>
-                                    <option value="+977"
-                                        {{ str_starts_with(old('phone', ''), '+977') ? 'selected' : '' }}>🇳🇵 +977
-                                    </option>
-                                    <option value="+20"
-                                        {{ str_starts_with(old('phone', ''), '+20') ? 'selected' : '' }}>🇪🇬 +20
-                                    </option>
-                                    <option value="+27"
-                                        {{ str_starts_with(old('phone', ''), '+27') ? 'selected' : '' }}>🇿🇦 +27
-                                    </option>
-                                </select>
+                                <div class="space-y-2 sm:space-y-0 sm:flex w-full sm:gap-2">
+                                    <select id="phone_code" class="input-premium sm:w-36 shrink-0 pr-2 w-full text-sm"
+                                        aria-label="Country code">
+                                        <option value="+880"
+                                            {{ str_starts_with(old('phone', ''), '+880') ? 'selected' : '' }}>🇧🇩 +880
+                                        </option>
+                                        <option value="+1"
+                                            {{ str_starts_with(old('phone', ''), '+1') ? 'selected' : '' }}>🇺🇸 +1
+                                        </option>
+                                        <option value="+44"
+                                            {{ str_starts_with(old('phone', ''), '+44') ? 'selected' : '' }}>🇬🇧 +44
+                                        </option>
+                                        <option value="+91"
+                                            {{ str_starts_with(old('phone', ''), '+91') ? 'selected' : '' }}>🇮🇳 +91
+                                        </option>
+                                        <option value="+971"
+                                            {{ str_starts_with(old('phone', ''), '+971') ? 'selected' : '' }}>🇦🇪 +971
+                                        </option>
+                                        <option value="+966"
+                                            {{ str_starts_with(old('phone', ''), '+966') ? 'selected' : '' }}>🇸🇦 +966
+                                        </option>
+                                        <option value="+65"
+                                            {{ str_starts_with(old('phone', ''), '+65') ? 'selected' : '' }}>🇸🇬 +65
+                                        </option>
+                                        <option value="+60"
+                                            {{ str_starts_with(old('phone', ''), '+60') ? 'selected' : '' }}>🇲🇾 +60
+                                        </option>
+                                        <option value="+86"
+                                            {{ str_starts_with(old('phone', ''), '+86') ? 'selected' : '' }}>🇨🇳 +86
+                                        </option>
+                                        <option value="+81"
+                                            {{ str_starts_with(old('phone', ''), '+81') ? 'selected' : '' }}>🇯🇵 +81
+                                        </option>
+                                        <option value="+82"
+                                            {{ str_starts_with(old('phone', ''), '+82') ? 'selected' : '' }}>🇰🇷 +82
+                                        </option>
+                                        <option value="+49"
+                                            {{ str_starts_with(old('phone', ''), '+49') ? 'selected' : '' }}>🇩🇪 +49
+                                        </option>
+                                        <option value="+33"
+                                            {{ str_starts_with(old('phone', ''), '+33') ? 'selected' : '' }}>🇫🇷 +33
+                                        </option>
+                                        <option value="+39"
+                                            {{ str_starts_with(old('phone', ''), '+39') ? 'selected' : '' }}>🇮🇹 +39
+                                        </option>
+                                        <option value="+34"
+                                            {{ str_starts_with(old('phone', ''), '+34') ? 'selected' : '' }}>🇪🇸 +34
+                                        </option>
+                                        <option value="+31"
+                                            {{ str_starts_with(old('phone', ''), '+31') ? 'selected' : '' }}>🇳🇱 +31
+                                        </option>
+                                        <option value="+61"
+                                            {{ str_starts_with(old('phone', ''), '+61') ? 'selected' : '' }}>🇦🇺 +61
+                                        </option>
+                                        <option value="+64"
+                                            {{ str_starts_with(old('phone', ''), '+64') ? 'selected' : '' }}>🇳🇿 +64
+                                        </option>
+                                        <option value="+55"
+                                            {{ str_starts_with(old('phone', ''), '+55') ? 'selected' : '' }}>🇧🇷 +55
+                                        </option>
+                                        <option value="+7"
+                                            {{ str_starts_with(old('phone', ''), '+7') ? 'selected' : '' }}>🇷🇺 +7
+                                        </option>
+                                        <option value="+90"
+                                            {{ str_starts_with(old('phone', ''), '+90') ? 'selected' : '' }}>🇹🇷 +90
+                                        </option>
+                                        <option value="+92"
+                                            {{ str_starts_with(old('phone', ''), '+92') ? 'selected' : '' }}>🇵🇰 +92
+                                        </option>
+                                        <option value="+94"
+                                            {{ str_starts_with(old('phone', ''), '+94') ? 'selected' : '' }}>🇱🇰 +94
+                                        </option>
+                                        <option value="+977"
+                                            {{ str_starts_with(old('phone', ''), '+977') ? 'selected' : '' }}>🇳🇵 +977
+                                        </option>
+                                        <option value="+20"
+                                            {{ str_starts_with(old('phone', ''), '+20') ? 'selected' : '' }}>🇪🇬 +20
+                                        </option>
+                                        <option value="+27"
+                                            {{ str_starts_with(old('phone', ''), '+27') ? 'selected' : '' }}>🇿🇦 +27
+                                        </option>
+                                    </select>
 
-                                <input class="input-premium min-w-0 flex-1" id="phone_number" type="tel"
-                                    placeholder="1712345678" autocomplete="tel-national" inputmode="numeric"
-                                    minlength="10" maxlength="11" pattern="[0-9]{10,11}"
-                                    title="Enter 10 or 11 digits"
-                                    value="{{ old('phone') ? preg_replace('/^\+\d+/', '', old('phone')) : '' }}">
+                                    <input class="input-premium w-full flex-1" id="phone_number" type="tel"
+                                        placeholder="1712345678" autocomplete="tel-national" inputmode="numeric"
+                                        minlength="10" maxlength="11" pattern="[0-9]{10,11}"
+                                        title="Enter 10 or 11 digits"
+                                        value="{{ old('phone') ? preg_replace('/^\+\d+/', '', old('phone')) : '' }}">
+                                </div>
                             </div>
 
                             @error('phone')
@@ -318,7 +320,7 @@
             // Run once on load to handle old() restore
             combine();
 
-            numberInput.addEventListener('input', function () {
+            numberInput.addEventListener('input', function() {
                 const digits = this.value.replace(/\D/g, '');
                 if (digits.length < 10) {
                     this.setCustomValidity('Phone number must be at least 10 digits.');
@@ -336,9 +338,9 @@
                     e.preventDefault();
                     numberInput.focus();
                     numberInput.setCustomValidity(
-                        digits.length === 0
-                            ? 'Phone number is required.'
-                            : 'Phone number must be 10 or 11 digits.'
+                        digits.length === 0 ?
+                        'Phone number is required.' :
+                        'Phone number must be 10 or 11 digits.'
                     );
                     numberInput.reportValidity();
                 } else {
@@ -346,5 +348,23 @@
                 }
             });
         })();
+    </script>
+    <script>
+        const phoneCode = document.getElementById('phone_code');
+        const phoneNumber = document.getElementById('phone_number');
+        const phoneHidden = document.getElementById('phone');
+        const form = document.getElementById('contactForm');
+
+        function updatePhone() {
+            phoneHidden.value = `${phoneCode.value}${phoneNumber.value}`;
+        }
+
+        phoneCode.addEventListener('change', updatePhone);
+        phoneNumber.addEventListener('input', updatePhone);
+
+        form.addEventListener('submit', updatePhone);
+
+        // Initial load
+        updatePhone();
     </script>
 </x-layouts.app>

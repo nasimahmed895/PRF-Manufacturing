@@ -8,7 +8,7 @@
 
         <div class="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/40"></div>
 
-        <div class="relative mx-auto max-w-7xl px-4 py-28 sm:px-6 lg:px-8">
+        <div class="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
             <p class="reveal text-xs font-semibold uppercase tracking-[0.35em] text-emerald">Facilities</p>
 
             <h1 class="reveal mt-4 max-w-3xl font-serif text-4xl text-mint sm:text-5xl">

@@ -2,8 +2,8 @@
     metaDescription="Explore PRF Fashion achievements, manufacturing growth, production milestones, client partnerships, and business development in Bangladesh’s apparel industry.">
     <section class="border-b border-forest/60 bg-forest">
         <div class="absolute inset-0 opacity-40">
-            <img src="{{ asset('web-image/Achievements/Achievements_h.webp') }}" alt="" class="h-[66%] w-full object-cover"
-                loading="eager" decoding="async">
+            <img src="{{ asset('web-image/Achievements/Achievements_h.webp') }}" alt=""
+                class="h-[66%] w-full object-cover" loading="eager" decoding="async">
         </div>
         <div class="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/40"></div>
         <div class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
@@ -21,7 +21,7 @@
     <section class="bg-primary py-20 sm:py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-            <div class="grid gap-10 lg:grid-cols-12">
+            <div class="grid gap-10">
 
                 <div class="reveal lg:col-span-4 space-y-4">
                     <h2 class="font-serif text-3xl text-emerald sm:text-4xl">

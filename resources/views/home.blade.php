@@ -5,7 +5,7 @@
         <div class="absolute inset-0">
             <img src="{{ asset('/web-image/home page/hero.webp') }}" alt="hero"
                 class="h-full w-full scale-105 object-cover" loading="eager" decoding="async">
-            <div class="absolute inset-0 bg-hero-gradient"></div>
+            <div class="absolute inset-0 bg-black/50"></div>
             <div class="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-emerald/20 blur-3xl animate-float"
                 aria-hidden="true"></div>
             <div class="pointer-events-none absolute bottom-10 right-0 h-96 w-96 rounded-full bg-mint/10 blur-3xl animate-float"

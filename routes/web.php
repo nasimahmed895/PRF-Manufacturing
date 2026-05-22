@@ -18,6 +18,20 @@ Route::get('/clear-all', function () {
     return "All cache cleared and path updated!";
 });
 
+Route::get('/create-real-link', function () {
+    $target = base_path('storage/app/public');
+    $link = dirname(base_path()) . '/public_html/public/storage';
+
+    if (file_exists($link) || is_link($link)) {
+        @unlink($link);
+    }
+
+    if (symlink($target, $link)) {
+        return "অভিনন্দন! এবার আসল স্টোরেজ লিংক সঠিকভাবে তৈরি হয়েছে।";
+    }
+
+    return "দুঃখিত! লিংক তৈরি করা যায়নি।";
+});
 
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/facilities', [PageController::class, 'facilities'])->name('facilities');

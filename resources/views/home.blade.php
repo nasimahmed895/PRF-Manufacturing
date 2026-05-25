@@ -125,7 +125,7 @@
                             <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/20 to-transparent">
                             </div>
 
-                            <div
+                            {{--  <div
                                 class="absolute inset-x-0 bottom-0 translate-y-2 p-8 opacity-90 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                                 <div class="rounded-xl border border-mint/20 bg-primary/80 p-5 backdrop-blur-md">
                                     <p class="text-xs uppercase tracking-widest text-emerald">Production Features</p>
@@ -137,7 +137,7 @@
                                         @endforeach
                                     </div>
                                 </div>
-                            </div>
+                            </div>  --}}
                         </div>
 
                         <div class="space-y-3 p-8">
@@ -155,6 +155,92 @@
     </section>
 
     <section class="bg-primary py-24 sm:py-28">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="reveal flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+                <div class="max-w-2xl space-y-4">
+                    <p class="text-xs font-semibold uppercase tracking-[0.35em] text-emerald">Specialty service</p>
+                    <h2 class="font-serif text-3xl text-mint sm:text-4xl">Embroidery & Finishing</h2>
+                    <p class="text-base leading-relaxed text-mint/80">
+                        Precision embroidery and detailed finishing services for branding, logos, and decorative
+                        elements — applied directly in-house to maintain quality and turnaround standards.
+                    </p>
+                </div>
+            </div>
+
+            {{-- Video --}}
+            <div class="reveal mt-14 overflow-hidden rounded-2xl border border-mint/15 shadow-glow-sm">
+                <div class="relative">
+                    <video data-autoplay-video src="{{ asset('web-image/embroidery/embroidery-3.mp4') }}" muted=true
+                        loop playsinline preload="metadata" class="w-full object-cover" style="max-height: 520px;"
+                        aria-label="Embroidery process demonstration">
+                    </video>
+                    <div
+                        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent">
+                    </div>
+                    <div class="absolute bottom-0 left-0 p-8">
+                        <span
+                            class="inline-flex items-center gap-2 rounded-full border border-emerald/40 bg-primary/70 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-emerald backdrop-blur-sm">
+                            <span class="h-2 w-2 animate-pulse rounded-full bg-emerald"></span>
+                            In-House Embroidery Process
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            {{-- 2 Images --}}
+            <div class="mt-8 grid gap-8 sm:grid-cols-2">
+                <article
+                    class="reveal group relative overflow-hidden rounded-2xl border border-mint/15 bg-forest/40 shadow-glow-sm">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="{{ asset('web-image/embroidery/embroidery-1.jpeg') }}" alt="Embroidery detail work"
+                            class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                            loading="lazy" decoding="async">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/10 to-transparent">
+                        </div>
+                    </div>
+                    <div class="space-y-2 p-8">
+                        <h3 class="font-serif text-2xl text-mint">Logo & Brand Embroidery</h3>
+                        <p class="text-sm leading-relaxed text-mint/70">Custom thread embroidery for brand logos,
+                            labels, and decorative patterns with precision stitch control.</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span
+                                class="rounded-full border border-mint/30 px-3 py-1 text-xs font-semibold text-mint">High
+                                Detail</span>
+                            <span
+                                class="rounded-full border border-mint/30 px-3 py-1 text-xs font-semibold text-mint">Custom
+                                Design</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article
+                    class="reveal group relative overflow-hidden rounded-2xl border border-mint/15 bg-forest/40 shadow-glow-sm">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="{{ asset('web-image/embroidery/embroidery-2.jpeg') }}"
+                            alt="Embroidery finishing work"
+                            class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                            loading="lazy" decoding="async">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/10 to-transparent">
+                        </div>
+                    </div>
+                    <div class="space-y-2 p-8">
+                        <h3 class="font-serif text-2xl text-mint">Decorative Finishing</h3>
+                        <p class="text-sm leading-relaxed text-mint/70">Specialty finishing techniques for polo shirts,
+                            T-shirts, and formal wear — elevating product presentation and value.</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span
+                                class="rounded-full border border-mint/30 px-3 py-1 text-xs font-semibold text-mint">In-House</span>
+                            <span
+                                class="rounded-full border border-mint/30 px-3 py-1 text-xs font-semibold text-mint">Bulk
+                                Ready</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-forest py-24 sm:py-28">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="grid gap-14 lg:grid-cols-12 lg:items-start">
                 <div class="reveal lg:col-span-5">

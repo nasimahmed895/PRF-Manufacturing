@@ -91,7 +91,7 @@
                     <li class="mt-4">
                         <span class="text-emerald">Address</span> ·
                         <span class="text-mint/80">
-                            tutor adpor bazer rode huos number 40/2, Mohammdpur 1207, Dhaka, Uttor City
+                            tutor adabor bazer rode huos number 40/2, Mohammdpur 1207, Dhaka, Uttor City
                         </span>
                     </li>
 

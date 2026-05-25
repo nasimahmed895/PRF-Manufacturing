@@ -217,6 +217,27 @@ dialog.addEventListener('click', (e) => {
     });
 }
 
+function initAutoplayVideos() {
+    const videos = document.querySelectorAll('[data-autoplay-video]');
+    if (!videos.length) return;
+
+    const io = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                const video = entry.target;
+                if (entry.isIntersecting) {
+                    video.play().catch(() => {});
+                } else {
+                    video.pause();
+                }
+            });
+        },
+        { threshold: 0.25 }
+    );
+
+    videos.forEach((v) => io.observe(v));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initNav();
     initReveal();
@@ -226,4 +247,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initBarCharts();
     initProductFilters();
     initQuickView();
+    initAutoplayVideos();
 });
